@@ -1,0 +1,17 @@
+{
+  "name": "ajedrez-desde-cero",
+  "version": "1.0.0",
+  "description": "Curso interactivo para aprender ajedrez desde cero, como PWA instalable y sin conexión.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "lint": "node --check js/engine.js && node --check js/ui.js && node --check js/app.js && node --check sw.js",
+    "test:engine": "node tests/perft.js",
+    "test:ui": "node tests/ui-smoke.js",
+    "test": "npm run lint && npm run test:engine && npm run test:ui"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  },
+  "license": "MIT"
+}

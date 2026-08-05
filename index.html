@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ajedrez desde Cero — Curso interactivo</title>
+<meta name="description" content="Curso interactivo para aprender ajedrez desde cero: movimientos, jugadas especiales, tactica, estrategia y partidas contra la computadora.">
+
+<meta name="theme-color" content="#181410">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ajedrez">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="eyebrow">Curso interactivo · 4 niveles</div>
+  <h1>Ajedrez desde Cero</h1>
+  <p>Aprende a jugar ajedrez practicando directamente sobre el tablero: movimientos, jugadas especiales, táctica y estrategia — de principiante a avanzado.</p>
+  <div class="pieces-row">♔ ♕ ♖ ♗ ♘ ♙</div>
+  <div class="btn-row" style="justify-content:center; margin-top:20px;">
+    <button class="btn" id="installBtn" hidden>Instalar en este dispositivo</button>
+  </div>
+</header>
+
+<nav class="levels" id="levelNav">
+  <button class="active" data-level="principiante"><span class="num">01</span> Principiante</button>
+  <button data-level="basico"><span class="num">02</span> Básico</button>
+  <button data-level="intermedio"><span class="num">03</span> Intermedio</button>
+  <button data-level="avanzado"><span class="num">04</span> Avanzado</button>
+  <button data-level="jugar"><span class="num">05</span> Jugar vs. computadora</button>
+</nav>
+
+<main>
+
+  <!-- ======================= PRINCIPIANTE ======================= -->
+  <section class="level active" id="principiante">
+    <h2 class="level-title">01 · Principiante</h2>
+    <p class="level-intro">El tablero, las piezas y cómo se mueven. Toca cada pieza para ver, marcado en verde, hacia dónde puede moverse.</p>
+
+    <div class="card">
+      <h3>El tablero y la notación</h3>
+      <p>El tablero tiene 64 casillas. Las columnas se nombran con letras (<strong>a–h</strong>) y las filas con números (<strong>1–8</strong>). Cada casilla tiene una coordenada única, por ejemplo <strong>e4</strong>. Siempre se coloca con una casilla clara en la esquina inferior derecha de cada jugador.</p>
+    </div>
+
+    <div class="card">
+      <h3>Movimiento de las piezas</h3>
+      <p>Elige una pieza para verla sobre el tablero. Haz clic sobre ella para resaltar sus movimientos posibles.</p>
+      <div class="piece-picker" id="patternPicker">
+        <button data-piece="P" class="active">Peón</button>
+        <button data-piece="N">Caballo</button>
+        <button data-piece="B">Alfil</button>
+        <button data-piece="R">Torre</button>
+        <button data-piece="Q">Dama</button>
+        <button data-piece="K">Rey</button>
+      </div>
+      <div class="grid-2">
+        <div class="board-outer">
+          <div class="chessboard" id="board-pattern"></div>
+        </div>
+        <div>
+          <p id="patternDesc" style="color:var(--ink-dim)"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>El objetivo del juego: jaque mate</h3>
+      <p><strong>Jaque</strong> es cuando el rey está siendo atacado. <strong>Jaque mate</strong> ocurre cuando el rey está en jaque y no existe ninguna jugada legal para librarlo: ahí termina la partida.</p>
+    </div>
+
+    <div class="card">
+      <h3>Modo libre: juega tu primera partida</h3>
+      <p>Tablero completo con todas las reglas activas (capturas, jaque, jaque mate, enroque, captura al paso y coronación automática a Dama). Juega por turnos, blancas primero.</p>
+      <div class="grid-2">
+        <div class="board-outer">
+          <div class="chessboard" id="board-free"></div>
+          <div class="board-status" id="board-free-status"></div>
+          <div class="btn-row"><button class="btn" data-reset="board-free">Reiniciar tablero</button></div>
+        </div>
+        <div>
+          <p style="color:var(--ink-dim); margin-bottom:6px;">Historial de jugadas</p>
+          <div class="history-panel" id="board-free-history">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= BASICO ======================= -->
+  <section class="level" id="basico">
+    <h2 class="level-title">02 · Básico</h2>
+    <p class="level-intro">Jugadas especiales, valor de las piezas y cómo leer la notación de una partida.</p>
+
+    <div class="card">
+      <h3>Enroque</h3>
+      <p>El rey se mueve dos casillas hacia una torre y esa torre salta al otro lado del rey. Protege al rey y activa la torre. Requiere que ni el rey ni esa torre se hayan movido, que no haya piezas entre ambos y que el rey no esté ni pase por una casilla atacada. Prueba moviendo el rey blanco dos casillas hacia cualquiera de sus torres.</p>
+      <div class="board-outer">
+        <div class="chessboard" id="board-castle"></div>
+        <div class="board-status" id="board-castle-status"></div>
+        <div class="btn-row"><button class="btn" data-reset="board-castle">Reiniciar demo</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Captura al paso (<em>en passant</em>)</h3>
+      <p>Si un peón avanza dos casillas desde su posición inicial y queda junto a un peón rival, ese peón rival puede capturarlo como si solo hubiera avanzado una casilla — pero únicamente en la jugada inmediatamente siguiente. Mueve el peón blanco de e2 a e4 y luego captura al paso con el peón negro de d4.</p>
+      <div class="board-outer">
+        <div class="chessboard" id="board-enpassant"></div>
+        <div class="board-status" id="board-enpassant-status"></div>
+        <div class="btn-row"><button class="btn" data-reset="board-enpassant">Reiniciar demo</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Coronación</h3>
+      <p>Si un peón llega a la última fila se convierte en otra pieza (en este tablero, automáticamente en Dama). Avanza el peón blanco hasta la octava fila.</p>
+      <div class="board-outer">
+        <div class="chessboard" id="board-promotion"></div>
+        <div class="board-status" id="board-promotion-status"></div>
+        <div class="btn-row"><button class="btn" data-reset="board-promotion">Reiniciar demo</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Valor relativo de las piezas</h3>
+      <p>Sirve para evaluar cambios de piezas: nunca cambies una pieza de más valor por una de menos sin una buena razón táctica.</p>
+      <table class="values">
+        <tr><th>Pieza</th><th>Valor aproximado</th></tr>
+        <tr><td>Peón</td><td>1</td></tr>
+        <tr><td>Caballo</td><td>3</td></tr>
+        <tr><td>Alfil</td><td>3</td></tr>
+        <tr><td>Torre</td><td>5</td></tr>
+        <tr><td>Dama</td><td>9</td></tr>
+        <tr><td>Rey</td><td>invaluable — su pérdida termina la partida</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Leer la notación algebraica</h3>
+      <p>Cada jugada se anota con la inicial de la pieza (mayúscula; el peón no lleva inicial) y la casilla de destino. En español las iniciales son <span style="font-family:var(--font-mono)">R</span> rey, <span style="font-family:var(--font-mono)">D</span> dama, <span style="font-family:var(--font-mono)">T</span> torre, <span style="font-family:var(--font-mono)">A</span> alfil y <span style="font-family:var(--font-mono)">C</span> caballo. Así, <span style="font-family:var(--font-mono)">Cf3</span> es "caballo a f3" y <span style="font-family:var(--font-mono)">e4</span> es "peón a e4". Una <span style="font-family:var(--font-mono)">x</span> indica captura (<span style="font-family:var(--font-mono)">exd5</span>), <span style="font-family:var(--font-mono)">+</span> es jaque, <span style="font-family:var(--font-mono)">#</span> es jaque mate, <span style="font-family:var(--font-mono)">O-O</span> es enroque corto y <span style="font-family:var(--font-mono)">O-O-O</span> enroque largo. En notación inglesa las iniciales cambian a K, Q, R, B y N, que es la que verás en la mayoría de sitios internacionales. El historial de esta app usa la notación en español.</p>
+    </div>
+  </section>
+
+  <!-- ======================= INTERMEDIO ======================= -->
+  <section class="level" id="intermedio">
+    <h2 class="level-title">03 · Intermedio</h2>
+    <p class="level-intro">Motivos tácticos frecuentes y tres puzzles de "mate en 1" para resolver sobre el tablero.</p>
+
+    <div class="card">
+      <h3>Motivos tácticos básicos</h3>
+      <p><strong>Clavada (pin):</strong> una pieza no se puede mover porque detrás de ella está el rey (o una pieza de más valor).</p>
+      <p><strong>Horquilla (fork):</strong> una sola pieza ataca dos piezas rivales a la vez — el caballo es especialmente bueno para esto.</p>
+      <p><strong>Ataque a la descubierta:</strong> al mover una pieza, otra que estaba detrás queda libre para atacar.</p>
+      <p><strong>Mate de pasillo:</strong> el rey queda atrapado en su propia fila, bloqueado por sus peones, y una torre o dama da jaque mate a lo largo de esa fila.</p>
+    </div>
+
+    <div class="card">
+      <h3>Puzzle 1 · Mate en 1 (mate de pasillo)</h3>
+      <p>Juegan blancas. Encuentra el jaque mate en una sola jugada.</p>
+      <div class="board-outer">
+        <div class="chessboard" id="board-puzzle1"></div>
+        <div class="board-status" id="board-puzzle1-status"></div>
+        <div class="btn-row"><button class="btn" data-reset="board-puzzle1">Reiniciar puzzle</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Puzzle 2 · Mate en 1 (dama apoyada)</h3>
+      <p>Juegan blancas. La dama puede dar mate con el apoyo de otra pieza.</p>
+      <div class="board-outer">
+        <div class="chessboard" id="board-puzzle2"></div>
+        <div class="board-status" id="board-puzzle2-status"></div>
+        <div class="btn-row"><button class="btn" data-reset="board-puzzle2">Reiniciar puzzle</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Puzzle 3 · Mate en 1 (escalera)</h3>
+      <p>Juegan blancas. Una de las dos torres ya controla una fila completa: la otra da el jaque mate final ("mate de escalera").</p>
+      <div class="board-outer">
+        <div class="chessboard" id="board-puzzle3"></div>
+        <div class="board-status" id="board-puzzle3-status"></div>
+        <div class="btn-row"><button class="btn" data-reset="board-puzzle3">Reiniciar puzzle</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= AVANZADO ======================= -->
+  <section class="level" id="avanzado">
+    <h2 class="level-title">04 · Avanzado</h2>
+    <p class="level-intro">Principios de apertura, las fases de la partida, un final elemental y un cuestionario final.</p>
+
+    <div class="card">
+      <h3>Principios de apertura</h3>
+      <p><strong>1. Controla el centro</strong> (casillas d4, e4, d5, e5) con peones y piezas.</p>
+      <p><strong>2. Desarrolla las piezas menores</strong> (caballos y alfiles) antes de sacar la dama.</p>
+      <p><strong>3. Enroca pronto</strong> para poner al rey a salvo.</p>
+      <p><strong>4. No muevas la misma pieza dos veces</strong> en la apertura sin una razón concreta, y no saques la dama demasiado pronto: queda expuesta a ataques que te hacen perder tiempo.</p>
+    </div>
+
+    <div class="card">
+      <h3>Las tres fases de la partida</h3>
+      <p><strong>Apertura:</strong> desarrollo de piezas y disputa del centro (primeras 10–15 jugadas aprox).</p>
+      <p><strong>Medio juego:</strong> planes tácticos y estratégicos con la mayoría de las piezas aún en el tablero.</p>
+      <p><strong>Final:</strong> quedan pocas piezas; el rey se convierte en pieza activa y los peones ganan importancia — a menudo deciden la partida.</p>
+    </div>
+
+    <div class="card">
+      <h3>Final elemental: la oposición de reyes</h3>
+      <p>En los finales de rey y peón, quien tiene "la oposición" (los reyes enfrentados, con un número impar de casillas entre ellos y sin ser tu turno de mover) suele decidir si el peón corona. Experimenta libremente en este tablero reducido.</p>
+      <div class="board-outer">
+        <div class="chessboard" id="board-final"></div>
+        <div class="board-status" id="board-final-status"></div>
+        <div class="btn-row"><button class="btn" data-reset="board-final">Reiniciar tablero</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Cuestionario final</h3>
+      <p>Repasa lo aprendido en los cuatro niveles.</p>
+      <div id="quiz"></div>
+      <p class="quiz-score" id="quizScore"></p>
+    </div>
+  </section>
+  <!-- ======================= JUGAR VS COMPUTADORA ======================= -->
+  <section class="level" id="jugar">
+    <h2 class="level-title">05 · Jugar vs. computadora</h2>
+    <p class="level-intro">Partida libre completa contra el motor. Tú juegas con blancas y mueves primero. Elige el nivel antes de empezar — cambiarlo reinicia la partida.</p>
+
+    <div class="card">
+      <h3>Nivel de dificultad</h3>
+      <div class="piece-picker" id="aiLevelPicker">
+        <button data-ai="facil" class="active">Fácil</button>
+        <button data-ai="medio">Medio</button>
+        <button data-ai="dificil">Difícil</button>
+      </div>
+      <p id="aiLevelDesc" style="color:var(--ink-dim)"></p>
+    </div>
+
+    <div class="card">
+      <div class="grid-2">
+        <div class="board-outer">
+          <div class="chessboard" id="board-ai"></div>
+          <div class="board-status" id="board-ai-status"></div>
+          <div class="btn-row">
+            <button class="btn" data-reset="board-ai">Nueva partida</button>
+          </div>
+        </div>
+        <div>
+          <p style="color:var(--ink-dim); margin-bottom:6px;">Historial de jugadas</p>
+          <div class="history-panel" id="board-ai-history">—</div>
+          <p style="color:var(--ink-dim); font-size:.85rem; margin-top:14px;">Haz clic en una de tus piezas para ver sus jugadas legales, y luego en la casilla de destino. Todas las reglas están activas: enroque, captura al paso, coronación, jaque, jaque mate y ahogado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Ajedrez desde Cero — hecho para practicar, no para memorizar.</p>
+  <div class="btn-row" style="justify-content:center; margin-top:14px;">
+    <button class="btn" id="resetProgress">Borrar progreso guardado</button>
+  </div>
+</footer>
+<script src="./js/engine.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
